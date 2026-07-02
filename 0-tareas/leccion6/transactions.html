@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Últimos Movimientos</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4 shadow">
+            <h2 class="text-center mb-4">Últimos Movimientos</h2>
+
+            <!-- Filtro de movimientos -->
+            <form id="filterForm">
+                <div class="form-group">
+                    <label for="filterType">Filtrar por tipo de movimiento:</label>
+                    <select id="filterType" class="form-control">
+                        <option value="todos">Todos</option>
+                        <option value="compra">Compra</option>
+                        <option value="deposito">Depósito</option>
+                        <option value="transferencia_recibida">Transferencia recibida</option>
+                        <option value="transferencia_enviada">Transferencia enviada</option>
+                    </select>
+                </div>
+            </form>
+
+            <!-- Lista dinámica de movimientos -->
+            <ul id="transactionsList" class="list-group mt-3"></ul>
+
+            <a href="menu.html" class="btn btn-primary btn-block mt-4">
+                Volver al Menú Principal
+            </a>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

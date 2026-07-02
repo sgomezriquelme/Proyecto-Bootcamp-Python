@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Últimos Movimientos</title>
+    <meta charset="UTF-8">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: rgb(7, 0, 36);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .btn-color {
+            background-color: rgb(21, 0, 116);
+            color: white;
+            border-color: rgb(38, 153, 206);
+        }
+
+        .btn-color:hover {
+            background-color: rgb(72, 83, 177);
+            color: white;
+            border-color: rgb(100, 206, 255);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgb(231, 225, 255);
+        }
+
+        h2.center {
+            text-align: center;
+        }
+
+        .movimiento-titulo {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .movimiento-detalle {
+            font-size: 14px;
+            color: rgb(80, 80, 80);
+        }
+
+        .monto-positivo {
+            color: green;
+            font-weight: bold;
+        }
+
+        .monto-negativo {
+            color: rgb(180, 0, 0);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container p-4 border shadow mt-3">
+        <div class="text-dark">
+            <h2 class="center">Últimos Movimientos</h2>
+        </div>
+
+        <ul id="listaMovimientos" class="list-group mt-4">
+
+            <!-- Movimientos predeterminados -->
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Compra en línea</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-negativo">-$50</div>
+                </div>
+            </li>
+
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Depósito</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-positivo">+$100</div>
+                </div>
+            </li>
+
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Transferencia recibida</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-positivo">+$75</div>
+                </div>
+            </li>
+
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Compra en línea</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-negativo">-$5.550</div>
+                </div>
+            </li>
+
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Depósito misma cuenta</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-positivo">+$10.500</div>
+                </div>
+            </li>
+
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="movimiento-titulo">Transferencia recibida</div>
+                        <div class="movimiento-detalle">23-06-2026</div>
+                    </div>
+                    <div class="monto-positivo">+$7.575</div>
+                </div>
+            </li>
+
+        </ul>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <button class="btn btn-color w-100" onclick="volverMenu();">
+                    Volver al Menú Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta -->
+    <div class="modal fade" id="modalMensaje" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">Mensaje</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p id="textoModal"></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-color" id="botonContinuar" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        cargarMovimientosGuardados();
+
+        function cargarMovimientosGuardados() {
+            let lista = document.getElementById("listaMovimientos");
+            let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+            movimientos.forEach(function(movimiento) {
+                let claseMonto = "monto-negativo";
+                let signo = "-";
+
+                if (movimiento.tipo == "Depósito" || movimiento.tipo == "Transferencia recibida") {
+                    claseMonto = "monto-positivo";
+                    signo = "+";
+                }
+
+                lista.insertAdjacentHTML("afterbegin", `
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <div class="movimiento-titulo">
+                                    ${movimiento.tipo}
+                                </div>
+
+                                <div class="movimiento-detalle">
+                                    ${movimiento.detalle}
+                                </div>
+
+                                <div class="movimiento-detalle">
+                                    ${movimiento.fecha}
+                                </div>
+                            </div>
+
+                            <div class="${claseMonto}">
+                                ${signo}$${Number(movimiento.monto).toLocaleString()}
+                            </div>
+                        </div>
+                    </li>
+                `);
+            });
+        }
+
+        function volverMenu() {
+            mostrarAlerta("Redirigiendo al menú principal.", "./menu.html");
+        }
+
+        function mostrarAlerta(mensaje, pagina) {
+            document.getElementById("textoModal").innerText = mensaje;
+
+            let boton = document.getElementById("botonContinuar");
+
+            if (pagina) {
+                boton.innerText = "Continuar";
+                boton.onclick = function() {
+                    window.location.href = pagina;
+                };
+            } else {
+                boton.innerText = "Cerrar";
+                boton.onclick = function() {
+                    let modal = bootstrap.Modal.getInstance(document.getElementById("modalMensaje"));
+                    modal.hide();
+                };
+            }
+
+            let modal = new bootstrap.Modal(document.getElementById("modalMensaje"));
+            modal.show();
+        }
+    </script>
+
+</body>
+</html>

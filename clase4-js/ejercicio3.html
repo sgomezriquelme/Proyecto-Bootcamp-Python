@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Calculadora de Descuento en una Tienda</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            body {
+                background-color: rgb(207, 177, 195);
+                margin: 0;
+            }
+           .btn-color {
+                background-color: rgb(110, 0, 66);
+                color: white;
+                border-color: rgb(110, 0, 66);
+            }
+            .btn-color:hover {
+                background-color: rgb(80, 0, 48);
+                color: white;
+                border-color: rgb(80, 0, 48);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container bg-light p-3 border shadow mt-3">
+            <div class="text-dark">
+                <h1>Calculadora de Descuento</h1>
+                <p>Una tienda desea calcular el precio final de un producto después de aplicar un descuento.</p>
+            </div>
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="precioProducto">Ingrese el precio del producto</label><input type="number" placeholder="Agregue el precio" id="precioProducto" class="form-control">
+            </div>
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="porcentajeDescuento">Ingrese el porcentaje de descuento</label><input type="number" min="0" max="100" placeholder="Agregue el porcentaje" id="porcentajeDescuento" class="form-control">
+            </div>
+
+            <div class="row mt-3 align-items-center">
+                <div class="col-4">
+                    <button class="btn btn-color px4" onclick="calcularPrecioFinal();">Calcular Precio Final</button>
+                </div>
+
+                <div class="col-4">
+                    <p class="form-control mb-0">Monto del descuento: $<span id="montoDescuento"> - </span> CLP</p>
+                </div>
+                <div class="col-4">
+                    <p class="form-control mb-0">Precio final: $<span id="precioFinal"> - </span> CLP</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function calcularPrecioFinal() {
+                let precioProducto, porcentajeDescuento, montoDescuento, precioFinal;
+               
+                precioProducto = Number(document.getElementById("precioProducto").value);
+                porcentajeDescuento = Number(document.getElementById("porcentajeDescuento").value);
+               
+                montoDescuento = (porcentajeDescuento / 100) * precioProducto;
+                precioFinal = precioProducto - montoDescuento;
+               
+                document.getElementById("montoDescuento").textContent = montoDescuento.toLocaleString("es-CL");
+                document.getElementById("precioFinal").textContent = precioFinal.toLocaleString("es-CL");
+            }
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <footer class="text-center mt-5">
+            <p class="text-dark"> <em>Ejercicio realizado por Susana G.</em></p>
+        </footer>
+    </body>
+</html>

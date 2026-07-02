@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Menú Principal</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: rgb(7, 0, 36);
+            margin: 0;
+            padding: 20px;
+        }
+        .btn-color {
+            background-color: rgb(21, 0, 116);
+            color: white;
+            border-color: rgb(38, 153, 206);
+        }
+        .btn-color:hover {
+            background-color: rgb(72, 83, 177);
+            color: white;
+            border-color: rgb(100, 206, 255);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgb(231, 225, 255);
+        }
+        h2.center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container bg-color p-4 border shadow mt-3">
+        <div class="text-dark">
+            <h2 class="center">Menú Principal</h2>
+        </div> 
+        <div class="form-group">
+            <div class="row mt-3 g-2">
+                <div class="col-4">
+                    <h4><label for="balance">Dinero en cuenta:</label></h4>
+                </div>
+                <div class="col-7">
+                    <h4>$<span id="balance"></span></h4>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3 g-2">
+            <div class="col-3">
+                <button class="btn btn-color w-100" onclick="depositar();">Depositar</button>
+            </div>
+
+            <div class="col-3">
+                <button class="btn btn-color w-100" onclick="enviarDinero();">Enviar Dinero</button>
+            </div>
+
+            <div class="col-3">
+                <button class="btn btn-color w-100" onclick="ultimosMovimientos();">Últimos Movimientos</button>
+            </div>
+
+            <div class="col-3">
+                <button class="btn btn-color w-100" onclick="CerrarSesion();">Cerrar Sesión</button>
+            </div>
+        </div>
+        <p id="leyenda"></p>
+    </div>
+
+    <!-- Alerta -->
+        <div class="modal fade" id="modalMensaje" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="tituloModal">Mensaje</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p id="textoModal"></p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-color" id="botonContinuar" data-bs-dismiss="modal">
+                            Cerrar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Muestra el valor contenido en la variable balance del Local Storage
+        document.getElementById("balance").textContent = Number(localStorage.getItem("balance")).toLocaleString();
+
+        function depositar() {
+            mostrarAlerta("Redirigiendo a Depositar...", "./deposit.html");
+        }
+
+        function enviarDinero() {
+            mostrarAlerta("Redirigiendo a Enviar Dinero...", "./sendmoney.html");
+        }
+
+        function ultimosMovimientos() {
+            mostrarAlerta("Redirigiendo a Últimos Movimientos...", "./transactions.html");
+        }
+        function CerrarSesion() {
+            mostrarAlerta("Cerrando sesión...", "./index.html");
+        }
+        function mostrarAlerta(mensaje, pagina) {
+            document.getElementById("textoModal").innerText = mensaje;
+
+            document.getElementById("botonContinuar").onclick = function() {
+                window.location.href = pagina;
+            };
+
+            let modal = new bootstrap.Modal(document.getElementById("modalMensaje"));
+            modal.show();
+        }
+    </script>
+</body>
+</html>

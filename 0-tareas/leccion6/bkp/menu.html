@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4 shadow">
+            <h1 class="text-center mb-4">Menú Principal</h1>
+
+            <p class="text-center">Bienvenido a tu billetera digital</p>
+
+            <p class="text-center mb-1">Saldo actual:</p>
+            <h3 id="saldoMenu" class="text-center text-success mb-4">$0</h3>
+
+            <div id="messageContainer"></div>
+
+            <button id="btnDepositar" class="btn btn-success btn-block">
+                Depositar
+            </button>
+
+            <button id="btnEnviarDinero" class="btn btn-primary btn-block">
+                Enviar Dinero
+            </button>
+
+            <button id="btnUltimosMovimientos" class="btn btn-info btn-block text-white">
+                Últimos Movimientos
+            </button>
+
+            <a href="login.html" class="btn btn-secondary btn-block mt-3">
+                Cerrar sesión
+            </a>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

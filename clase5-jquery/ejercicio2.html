@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Sistema de Cotización de Arriendo de Vehículos</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+        <style>
+            body {
+                background-color: rgb(7, 0, 36);
+                margin: 0;
+                padding: 20px;
+            }
+
+            .btn-color {
+                background-color: #00283f;
+                color: white;
+                border-color: rgb(179, 225, 247);
+            }
+
+            .btn-color:hover {
+                background-color: #3f6275;
+                color: white;
+                border-color: rgb(100, 206, 255);
+            }
+
+            .container {
+                max-width: 500px;
+                margin: 0 auto;
+                background-color: rgb(231, 225, 255);
+                border-radius: 8px;
+            }
+
+            #resultadoCotizacion {
+                background: linear-gradient(135deg, #dfd6fa, #a78fff);
+                border-left: 8px solid #150074;
+                border-radius: 10px;
+            }
+
+            .titulo-resultado {
+                color: #0a0038;
+                font-weight: bold;
+                margin-bottom: 25px;
+            }
+
+            .resultado-item {
+                font-size: 20px;
+                margin-bottom: 12px;
+                padding: 10px 12px;
+                background-color: rgba(255, 255, 255, 0.45);
+                border-radius: 6px;
+            }
+
+            .resultado-item strong {
+                color: #1b1b1b;
+            }
+
+            .resultado-total {
+                margin-top: 20px;
+                padding: 15px;
+                background-color: #00283f;
+                color: white;
+                border-radius: 8px;
+                font-size: 28px;
+                font-weight: bold;
+                text-align: center;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            }
+
+            hr {
+                border-top: 1px solid rgba(21, 0, 116, 0.2);
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container bg-color p-4 border shadow mt-3">
+            <div class="text-dark">
+                <h2 class="text-center">Sistema de Cotización Arriendo de Vehículos</h2>
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="nombreCliente">Nombre del cliente</label>
+                <input type="text" class="form-control" id="nombreCliente" placeholder="Ingrese nombre del cliente">
+                <small class="text-danger" id="errorNombre" style="display: none;">
+                    El nombre es obligatorio
+                </small>
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="cantidadDias">Cantidad de días de arriendo</label>
+                <input type="number" class="form-control" id="cantidadDias" placeholder="Ingrese cantidad de días de arriendo">
+                <small class="text-danger" id="errorDias" style="display: none;">
+                    La cantidad de días es obligatoria
+                </small>
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="valorDiarioVehiculo">Valor diario del vehículo</label>
+                <input type="number" class="form-control" id="valorDiarioVehiculo" placeholder="Ingrese valor diario del vehículo">
+                <small class="text-danger" id="errorVehiculo" style="display: none;">
+                    El valor diario del vehículo es obligatorio
+                </small>
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="valorDiarioSeguro">Valor diario del seguro</label>
+                <input type="number" class="form-control" id="valorDiarioSeguro" placeholder="Ingrese valor diario del seguro">
+                <small class="text-danger" id="errorSeguro" style="display: none;">
+                    El valor diario del seguro es obligatorio
+                </small>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-6 text-left">
+                    <button class="btn btn-color" id="btnGenerarCotizacion">
+                        Generar Cotización
+                    </button>
+                </div>
+
+                <div class="col-6 text-right">
+                    <button class="btn btn-color" id="btnNuevaCotizacion" style="display: none;">
+                        Nueva Cotización
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container p-4 border shadow mt-3" id="resultadoCotizacion" style="display: none;">
+            <h2 class="text-center titulo-resultado">Resultado de la Cotización</h2>
+
+            <div class="resultado-item">
+                <strong>Nombre del cliente:</strong> <span id="resNombre"></span>
+            </div>
+
+            <div class="resultado-item">
+                <strong>Cantidad de días:</strong> <span id="resDias"></span>
+            </div>
+
+            <div class="resultado-item">
+                <strong>Costo arriendo vehículo:</strong> $<span id="resArriendo"></span>
+            </div>
+
+            <div class="resultado-item">
+                <strong>Costo seguro:</strong> $<span id="resSeguro"></span>
+            </div>
+
+            <div class="resultado-total">
+                Total a pagar: $<span id="resTotal"></span>
+            </div>
+        </div>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            $(document).ready(function() {
+
+                function validarNombre() {
+                    let nombreCliente = $("#nombreCliente").val();
+
+                    if (nombreCliente == "") {
+                        $("#errorNombre").slideDown();
+                        $("#nombreCliente").addClass("is-invalid");
+                        return false;
+                    } else {
+                        $("#errorNombre").slideUp();
+                        $("#nombreCliente").removeClass("is-invalid");
+                        return true;
+                    }
+                }
+
+                function validarDias() {
+                    let cantidadDias = Number($("#cantidadDias").val());
+
+                    if (cantidadDias <= 0) {
+                        $("#errorDias").slideDown();
+                        $("#cantidadDias").addClass("is-invalid");
+                        return false;
+                    } else {
+                        $("#errorDias").slideUp();
+                        $("#cantidadDias").removeClass("is-invalid");
+                        return true;
+                    }
+                }
+
+                function validarVehiculo() {
+                    let valorDiarioVehiculo = Number($("#valorDiarioVehiculo").val());
+
+                    if (valorDiarioVehiculo <= 0) {
+                        $("#errorVehiculo").slideDown();
+                        $("#valorDiarioVehiculo").addClass("is-invalid");
+                        return false;
+                    } else {
+                        $("#errorVehiculo").slideUp();
+                        $("#valorDiarioVehiculo").removeClass("is-invalid");
+                        return true;
+                    }
+                }
+
+                function validarSeguro() {
+                    let valorDiarioSeguro = Number($("#valorDiarioSeguro").val());
+
+                    if (valorDiarioSeguro <= 0) {
+                        $("#errorSeguro").slideDown();
+                        $("#valorDiarioSeguro").addClass("is-invalid");
+                        return false;
+                    } else {
+                        $("#errorSeguro").slideUp();
+                        $("#valorDiarioSeguro").removeClass("is-invalid");
+                        return true;
+                    }
+                }
+
+                $("#nombreCliente").blur(function() {
+                    validarNombre();
+                });
+
+                $("#cantidadDias").blur(function() {
+                    validarDias();
+                });
+
+                $("#valorDiarioVehiculo").blur(function() {
+                    validarVehiculo();
+                });
+
+                $("#valorDiarioSeguro").blur(function() {
+                    validarSeguro();
+                });
+
+                $("#btnGenerarCotizacion").click(function() {
+
+                    let formularioValido = true;
+
+                    if (!validarNombre()) {
+                        formularioValido = false;
+                    }
+
+                    if (!validarDias()) {
+                        formularioValido = false;
+                    }
+
+                    if (!validarVehiculo()) {
+                        formularioValido = false;
+                    }
+
+                    if (!validarSeguro()) {
+                        formularioValido = false;
+                    }
+
+                    if (formularioValido == false) {
+                        return;
+                    }
+
+                    let nombreCliente = $("#nombreCliente").val();
+                    let cantidadDias = Number($("#cantidadDias").val());
+                    let valorDiarioVehiculo = Number($("#valorDiarioVehiculo").val());
+                    let valorDiarioSeguro = Number($("#valorDiarioSeguro").val());
+
+                    let costoArriendo = cantidadDias * valorDiarioVehiculo;
+                    let costoSeguro = cantidadDias * valorDiarioSeguro;
+                    let totalPagar = costoArriendo + costoSeguro;
+
+                    $("#resNombre").text(nombreCliente);
+                    $("#resDias").text(cantidadDias);
+                    $("#resArriendo").text(costoArriendo.toLocaleString());
+                    $("#resSeguro").text(costoSeguro.toLocaleString());
+                    $("#resTotal").text(totalPagar.toLocaleString());
+
+                    $("#resultadoCotizacion")
+                        .hide()
+                        .slideDown(700);
+
+                    $("#btnNuevaCotizacion").show();
+                });
+
+                $("#btnNuevaCotizacion").click(function() {
+                    $("#nombreCliente").val("");
+                    $("#cantidadDias").val("");
+                    $("#valorDiarioVehiculo").val("");
+                    $("#valorDiarioSeguro").val("");
+
+                    $(".text-danger").hide();
+                    $("input").removeClass("is-invalid");
+
+                    $("#resultadoCotizacion")
+                        .slideUp(700, function() {
+                            $(this).hide();
+                        });
+
+                    $(this).hide();
+                });
+
+            });
+        </script>
+    </body>
+</html>

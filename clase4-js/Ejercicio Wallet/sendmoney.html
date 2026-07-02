@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Enviar Dinero</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: rgb(7, 0, 36);
+            margin: 0;
+            padding: 20px;
+        }
+        .btn-color {
+            background-color: rgb(21, 0, 116);
+            color: white;
+            border-color: rgb(38, 153, 206);
+        }
+        .btn-color:hover {
+            background-color: rgb(72, 83, 177);
+            color: white;
+            border-color: rgb(100, 206, 255);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgb(231, 225, 255);
+        }
+        h2.center {
+            text-align: center;
+        }
+        .contacto-item {
+            padding: 12px 15px;
+        }
+        .contacto-contenido {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .contact-info {
+            width: 100%;
+        }
+        .contact-name {
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .contact-details {
+            font-size: 14px;
+            color: rgb(80, 80, 80);
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-dark bg-color p-4 border shadow mt-3">
+        <h2 class="center">Enviar Dinero</h2>
+    </div>
+
+    <div class="container bg-color p-4 border shadow mt-4">
+        <div class="text-dark">
+            <h2 class="center">Contactos</h2>
+        </div>
+        <h5 class="mt-3">Nuevo contacto</h5>
+                <div class="row mt-2 g-2">
+                    <div class="col-12">
+                        <button class="btn btn-color w-100" data-bs-toggle="modal" data-bs-target="#modalContacto">Agregar nuevo contacto</button>
+                    </div>
+                </div>
+        <hr>
+        <div class="form-group">
+            <h5 class="mt-3">Buscar contacto</h5>
+            <div class="row mt-2 g-2">
+                <div class="col-9">
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        id="searchContact" 
+                        placeholder="Ingrese el nombre del contacto"
+                        onkeyup="filtrarContactos();">
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-color w-100" onclick="limpiarBusqueda();">Limpiar</button>
+                </div>
+            </div>
+            <hr>
+            <div class="text-dark">
+                <h2 class="center">Contactos actuales</h2>
+            </div>
+            <ul id="contactList" class="list-group">
+                <li class="list-group-item contacto-item">
+                    <div class="contacto-contenido">
+                        <input type="radio" name="contacto">
+                        <div class="contact-info">
+                            <span class="contact-name">John Doe</span>
+                            <div class="row">
+                                <div class="col-4 contact-details">Nro Cuenta: 123456789</div>
+                                <div class="col-4 contact-details">Alias: john.doe</div>
+                                <div class="col-4 contact-details">Banco: ABC Bank</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="list-group-item contacto-item">
+                    <div class="contacto-contenido">
+                        <input type="radio" name="contacto">
+                        <div class="contact-info">
+                            <span class="contact-name">Jane Smith</span>
+                            <div class="row">
+                                <div class="col-4 contact-details">Nro Cuenta: 987654321</div>
+                                <div class="col-4 contact-details">Alias: jane.smith</div>
+                                <div class="col-4 contact-details">Banco: XYZ Bank</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container bg-color p-4 border shadow mt-5">
+        <div class="text-dark">
+            <h2 class="center">Monto a transferir</h2>
+        </div>
+        <div class="row mt-3 g-2">
+            <div class="col-5">
+                <label for="montoTransferencia">Monto a transferir</label>
+            </div>
+            <div class="col-7">
+                <input type="number" class="form-control" id="montoTransferencia" placeholder="Ingrese el monto" min="0">
+            </div>
+        </div>        
+        <div class="row mt-3 g-2">
+            <div class="col-6">
+                <button class="btn btn-color w-100" onclick="enviarDinero();">Enviar Dinero</button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-color w-100" onclick="volverMenu();">Volver al Menú Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalContacto">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuevo Contacto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="nombre" class="form-control mb-2" placeholder="Ingrese el nombre">
+                    <input type="number" id="cuenta" class="form-control mb-2" placeholder="Ingrese el número de cuenta">
+                    <input type="text" id="alias" class="form-control mb-2" placeholder="Ingrese el alias">
+                    <input type="text" id="banco" class="form-control mb-2" placeholder="Ingrese el banco">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-color" onclick="agregarContacto();">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta -->
+    <div class="modal fade" id="modalMensaje" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">Mensaje</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="textoModal"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-color" id="botonContinuar" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        cargarContactosGuardados();
+
+        function volverMenu() {
+            mostrarAlerta("Redirigiendo al menú principal.", "./menu.html");
+        }
+
+        function agregarContacto() {
+            let nombre = document.getElementById("nombre").value.trim();
+            let cuenta = document.getElementById("cuenta").value.trim();
+            let alias = document.getElementById("alias").value.trim();
+            let banco = document.getElementById("banco").value.trim();
+
+            guardarContacto(nombre, cuenta, alias, banco);
+
+            if (nombre == "" || cuenta == "" || alias == "" || banco == "") {
+                mostrarAlerta("Debe completar todos los datos del contacto.");
+                return;
+            }else{
+                let lista = document.getElementById("contactList");
+
+                lista.innerHTML += `<li class="list-group-item contacto-item">
+                                        <div class="contacto-contenido">
+                                            <input type="radio" name="contacto">
+                                            <div class="contact-info">
+                                                <span class="contact-name">${nombre}</span>
+                                                <div class="row">
+                                                    <div class="col-4 contact-details">Nro Cuenta: ${cuenta}</div>
+                                                    <div class="col-4 contact-details">Alias: ${alias}</div>
+                                                    <div class="col-4 contact-details">Banco: ${banco}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>`;
+                
+                document.getElementById("nombre").value = "";
+                document.getElementById("cuenta").value = "";
+                document.getElementById("alias").value = "";
+                document.getElementById("banco").value = "";
+
+                let modalContacto = document.getElementById("modalContacto");
+                let modal = bootstrap.Modal.getInstance(modalContacto);
+
+                modalContacto.addEventListener("hidden.bs.modal", function() {
+                    mostrarAlerta("Contacto agregado correctamente.");
+                }, { once: true });
+
+                modal.hide();
+            }
+        }
+
+        function enviarDinero() {
+            let contactoSeleccionado = document.querySelector('input[name="contacto"]:checked');
+
+            if (contactoSeleccionado == null) {
+                mostrarAlerta("Debe seleccionar un contacto.");
+                return;
+            }
+
+            let monto = Number(document.getElementById("montoTransferencia").value);
+            let balance = Number(localStorage.getItem("balance"));
+
+            if (isNaN(balance)) {
+                balance = 0;
+            }
+
+            if (isNaN(monto) || monto <= 0) {
+                mostrarAlerta("Debe ingresar un monto mayor a cero.");
+                return;
+            }
+
+            if (monto > balance) {
+                mostrarAlerta("No tiene saldo suficiente. Su saldo actual es: $" + balance.toLocaleString());
+                return;
+            }
+
+            balance = balance - monto;
+            localStorage.setItem("balance", balance);
+            let nombreContacto = contactoSeleccionado.closest("li").querySelector(".contact-name").textContent;
+
+            guardarMovimiento("Transferencia enviada", monto, "Enviado a " + nombreContacto);
+            mostrarAlerta("La transferencia fue exitosa.", "./menu.html");
+        }
+
+        function mostrarAlerta(mensaje, pagina) {
+            document.getElementById("textoModal").innerText = mensaje;
+
+            let boton = document.getElementById("botonContinuar");
+
+            if (pagina) {
+                boton.innerText = "Continuar";
+                boton.onclick = function() {
+                    window.location.href = pagina;
+                };
+            } else {
+                boton.innerText = "Cerrar";
+                boton.onclick = function() {
+                    let modal = bootstrap.Modal.getInstance(document.getElementById("modalMensaje"));
+                    modal.hide();
+                };
+            }
+            let modal = new bootstrap.Modal(document.getElementById("modalMensaje"));
+            modal.show();
+       
+        }
+
+        function filtrarContactos() {
+            let textoBusqueda = document.getElementById("searchContact").value.toLowerCase().trim();
+            let contactos = document.querySelectorAll("#contactList li");
+
+            contactos.forEach(function(contacto) {
+                let textoContacto = contacto.textContent.toLowerCase();
+
+                if (textoContacto.includes(textoBusqueda)) {
+                    contacto.style.display = "";
+                } else {
+                    contacto.style.display = "none";
+                }
+            });
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById("searchContact").value = "";
+            filtrarContactos();
+        }
+        function guardarMovimiento(tipo, monto, detalle) {
+            let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+            let movimiento = {
+                tipo: tipo,
+                monto: monto,
+                detalle: detalle,
+                fecha: new Date().toLocaleDateString("es-CL")
+            };
+
+            movimientos.unshift(movimiento);
+
+            localStorage.setItem("movimientos", JSON.stringify(movimientos));
+        }
+        function guardarContacto(nombre, cuenta, alias, banco) {
+            let contactos = JSON.parse(localStorage.getItem("contactos")) || [];
+
+            let contacto = {
+                nombre: nombre,
+                cuenta: cuenta,
+                alias: alias,
+                banco: banco
+            };
+
+            contactos.push(contacto);
+
+            localStorage.setItem("contactos", JSON.stringify(contactos));
+        }
+
+        function cargarContactosGuardados() {
+            let contactos = JSON.parse(localStorage.getItem("contactos")) || [];
+            let lista = document.getElementById("contactList");
+
+            contactos.forEach(function(contacto) {
+                lista.innerHTML += `<li class="list-group-item contacto-item">
+                                        <div class="contacto-contenido">
+                                            <input type="radio" name="contacto">
+                                            <div class="contact-info">
+                                                <span class="contact-name">${contacto.nombre}</span>
+                                                <div class="row">
+                                                    <div class="col-4 contact-details">Nro Cuenta: ${contacto.cuenta}</div>
+                                                    <div class="col-4 contact-details">Alias: ${contacto.alias}</div>
+                                                    <div class="col-4 contact-details">Banco: ${contacto.banco}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>`;
+            });
+        }
+    </script>
+    
+</body>
+</html>

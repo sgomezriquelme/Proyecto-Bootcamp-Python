@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Depositar</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: rgb(7, 0, 36);
+            margin: 0;
+            padding: 20px;
+        }
+        .btn-color {
+            background-color: rgb(21, 0, 116);
+            color: white;
+            border-color: rgb(38, 153, 206);
+        }
+        .btn-color:hover {
+            background-color: rgb(72, 83, 177);
+            color: white;
+            border-color: rgb(100, 206, 255);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgb(231, 225, 255);
+        }
+        h2.center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container bg-color p-4 border shadow mt-3">
+        <div class="text-dark">
+            <h2 class="center">Depositar</h2>
+        </div>
+        <div class="form-group">
+            <div class="row mt-3 g-2">
+                <div class="col-3">
+                    <label for="depositAmount">Monto a depositar</label>
+                </div>
+                <div class="col-9">
+                    <input type="number" class="form-control" id="depositAmount" placeholder="Ingrese el monto a depositar" min="0">
+                </div>
+            </div>
+            <div class="row mt-3 g-2">
+                <div class="col-6">
+                    <button class="btn btn-color w-100" onclick="depositar();">Realizar Depósito</button>
+                </div>
+
+                <div class="col-6">
+                    <button class="btn btn-color w-100" onclick="volverMenu();">Volver al Menú Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Alerta -->
+    <div class="modal fade" id="modalMensaje" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">Mensaje</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p id="textoModal"></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-color" id="botonContinuar" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function volverMenu() {
+            mostrarAlerta("Redirigiendo al menú principal.", "./menu.html");
+        }
+
+        function depositar() {
+            let monto = Number(document.getElementById("depositAmount").value);
+            if (isNaN(monto) || monto <= 0) {
+                mostrarAlerta("Debe ingresar un monto mayor a cero para depositar.");
+                return;
+            } else {
+                let balance = Number(localStorage.getItem("balance"));
+                localStorage.setItem("balance", balance + monto);
+                guardarMovimiento("Depósito", monto, "Depósito en cuenta");
+                mostrarAlerta("Depósito realizado con éxito.", "./menu.html");
+            }
+        }
+        function mostrarAlerta(mensaje, pagina) {
+            document.getElementById("textoModal").innerText = mensaje;
+
+            let boton = document.getElementById("botonContinuar");
+
+            if (pagina) {
+                boton.innerText = "Continuar";
+                boton.onclick = function() {
+                    window.location.href = pagina;
+                };
+            } else {
+                boton.innerText = "Cerrar";
+                boton.onclick = function() {
+                    let modal = bootstrap.Modal.getInstance(document.getElementById("modalMensaje"));
+                    modal.hide();
+                };
+            }
+            let modal = new bootstrap.Modal(document.getElementById("modalMensaje"));
+            modal.show();
+        }
+        function guardarMovimiento(tipo, monto, detalle) {
+            let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+            let movimiento = {
+                tipo: tipo,
+                monto: monto,
+                detalle: detalle,
+                fecha: new Date().toLocaleDateString("es-CL")
+            };
+
+            movimientos.unshift(movimiento);
+
+            localStorage.setItem("movimientos", JSON.stringify(movimientos));
+        }
+    </script>
+</body>
+</html>
